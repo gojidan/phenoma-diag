@@ -1,0 +1,35 @@
+# PHENOMA DIAG v1f · dl-sa/rom · md5, crc32 e somme / md5, crc32 and checksums
+#
+# IT  Le somme a 16 e a 32 bit sono quelle di TUTTO il file, come le dà il programmatore
+#     (manuale, pag. 4). Prima di masterizzare controlla l’md5; dopo, rileggi il chip e
+#     controlla la somma e la firma a 1D80 e a 1D90 (pag. 3). Da questa cartella:
+#     md5sum -c SOMME.txt
+# EN  The 16- and 32-bit checksums are those of the WHOLE file, as the programmer gives them
+#     (manual, p. 4). Before programming, check the md5; afterwards, read the chip back and
+#     check the checksum and the signature at 1D80 and 1D90 (p. 3). From this folder:
+#     md5sum -c SOMME.txt
+#
+# IT  «8 KB» = somma a 16 bit dei primi 8192 byte, cioè dell’immagine che la CPU vede: il
+#     tabellone la mostra in ottale al codice 29 (pag. 4). Con una 27128 o una 27256 il
+#     programmatore dà una somma diversa, ma l’attesa del tabellone resta la stessa.
+# EN  “8 KB” = 16-bit checksum of the first 8192 bytes, that is, of the image the CPU sees:
+#     the scoreboard shows it in octal at code 29 (p. 4). With a 27128 or a 27256 the
+#     programmer gives a different checksum, but the scoreboard’s expected value stays the same.
+#
+# IT  Firma nella EPROM: «PHENOMA DIAG v1» a 1D80, «v1f GRADINI 0-8 06DIC2026» a 1D90
+#     (nelle 16K e 32K l’immagine da 8 KB si ripete; nella Merlin 512K ogni banco da 64 KB
+#     comincia con l’immagine Merlin da 8 KB, sempre la stessa, e il resto è FF: l’immagine
+#     Merlin non è quella del file da 8K, la sua somma è 1F00).
+# EN  Signature in the EPROM: “PHENOMA DIAG v1” at 1D80, “v1f GRADINI 0-8 06DIC2026” at 1D90
+#     (in the 16K and 32K images the 8 KB image repeats; in the Merlin 512K each 64 KB bank
+#     starts with the Merlin 8 KB image, always the same one, and the rest is FF: the Merlin
+#     image is not the one in the 8K file, its checksum is 1F00).
+#
+b16ef9d810a5d0cc51d805c70ede9e85 *PHENOMA_DIAG_v1f_cinematronics_8K.bin
+#    crc32 84680096 · 8192 byte · somma/checksum 16 bit 1100 · 32 bit 000C1100 · 8 KB 1100 (ottale/octal 010400)
+240ad9f2cf1e01a141837da7f3641120 *PHENOMA_DIAG_v1f_cinematronics_16K.bin
+#    crc32 91F9836A · 16384 byte · somma/checksum 16 bit 2200 · 32 bit 00182200 · 8 KB 1100 (ottale/octal 010400)
+b123757674f1f098660825d49ebdbb05 *PHENOMA_DIAG_v1f_cinematronics_32K.bin
+#    crc32 FC656E2A · 32768 byte · somma/checksum 16 bit 4400 · 32 bit 00304400 · 8 KB 1100 (ottale/octal 010400)
+ca5514370bac6b6c5d1be74053abb3dc *PHENOMA_DIAG_v1f_merlin_512K.bin
+#    crc32 7C3A5649 · 524288 byte · somma/checksum 16 bit F800 · 32 bit 0759F800 · 8 KB 1F00 (ottale/octal 017400)
